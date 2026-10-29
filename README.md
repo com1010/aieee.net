@@ -1,4 +1,4 @@
-# AIeee.net — AI Tool Yellow Pages & Directory Ranking
+# aieee.net — AI Tool Yellow Pages & Directory Ranking
 
 Static one-page directory site for **aieee.net**, powered by **Com2000 · 2000x.net**.
 
@@ -30,7 +30,7 @@ aieee.net/
 cd aieee.net
 git init
 git add .
-git commit -m "AIeee.net AI tool yellow pages directory - initial release"
+git commit -m "aieee.net AI tool yellow pages directory - initial release"
 git branch -M main
 git remote add origin https://github.com/<YOUR-USERNAME>/aieee.net.git
 git push -u origin main
