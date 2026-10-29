@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIEEE.net — AI Tool Yellow Pages &amp; Directory Ranking | by Com2000 · 2000x.net</title>
+<meta name="description" content="AIEEE.net is the AI tool yellow pages and directory ranking site: the leading AI tool directories, AI token routers & API aggregators, and Web3 crypto payment gateways — ranked and reviewed. Powered by Com2000.org · 2000x.net.">
+<meta name="keywords" content="AI tools directory, AI yellow pages, AI tool ranking, token router, API aggregator, crypto payment gateway, Com2000, 2000x.net">
+<link rel="icon" type="image/png" href="assets/2000x-logo-round.png">
+<meta property="og:title" content="AIEEE.net — AI Tool Yellow Pages & Directory Ranking">
+<meta property="og:description" content="Ranked guide to AI tool directories, AI token routers, and Web3 crypto payment gateways. Powered by Com2000 · 2000x.net">
+<meta property="og:image" content="assets/com2000-2000x-rocket.png">
+<style>
+  :root{
+    --navy:#0a0a4e; --navy2:#12126e; --navy3:#1a1a8c;
+    --accent:#ffd200; --red:#e63946; --white:#ffffff;
+    --muted:#c3c8f0; --card:#161666;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:var(--navy);color:var(--white);line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{background:var(--navy2);border-bottom:3px solid var(--accent);position:sticky;top:0;z-index:100}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;flex-wrap:wrap;gap:10px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:52px;width:auto}
+  .brand-text h1{font-size:1.5rem;letter-spacing:1px}
+  .brand-text h1 span{color:var(--accent)}
+  .brand-text small{color:var(--muted);font-size:.75rem;display:block;margin-top:-4px}
+  nav ul{list-style:none;display:flex;gap:18px;flex-wrap:wrap}
+  nav a{color:var(--white);font-weight:600;font-size:.92rem}
+  nav a:hover{color:var(--accent);text-decoration:none}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 60%,#2a2ab0 100%);text-align:center;padding:70px 20px 60px}
+  .hero img{max-width:220px;width:100%;margin-bottom:18px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}
+  .hero h2{font-size:2.4rem;margin-bottom:12px}
+  .hero h2 em{color:var(--accent);font-style:normal}
+  .hero p{max-width:760px;margin:0 auto 26px;color:var(--muted);font-size:1.08rem}
+  .btn{display:inline-block;background:var(--accent);color:var(--navy);font-weight:700;padding:12px 28px;border-radius:30px;margin:4px 8px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px);text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--white);border:2px solid var(--white)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* Sections */
+  section{padding:56px 0}
+  section.alt{background:var(--navy2)}
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-head h3{font-size:1.9rem;margin-bottom:8px}
+  .sec-head h3 .num{color:var(--accent)}
+  .sec-head p{color:var(--muted);max-width:820px;margin:0 auto}
+
+  /* Ranking cards */
+  .rank-card{display:flex;gap:18px;background:var(--card);border:1px solid #2e2e9e;border-radius:14px;padding:20px;margin-bottom:16px;align-items:flex-start;transition:border-color .15s,transform .15s}
+  .rank-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .rank-badge{flex:0 0 56px;height:56px;border-radius:50%;background:var(--accent);color:var(--navy);font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .rank-card:nth-child(1) .rank-badge{background:var(--red);color:#fff}
+  .rank-body h4{font-size:1.15rem;margin-bottom:4px}
+  .rank-body h4 a{color:var(--white)}
+  .rank-body h4 a:hover{color:var(--accent)}
+  .rank-body p{color:var(--muted);font-size:.95rem}
+  .tags{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{background:#22228a;color:var(--accent);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+
+  /* Promo */
+  .promo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center}
+  .promo-grid img{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .promo-text h3{font-size:1.7rem;margin-bottom:12px}
+  .promo-text p{color:var(--muted);margin-bottom:10px}
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+  .fact{background:var(--card);border:1px solid #2e2e9e;border-radius:10px;padding:14px}
+  .fact b{display:block;color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+  .fact span{font-size:.92rem}
+
+  /* Footer */
+  footer{background:#06063a;border-top:3px solid var(--accent);padding:40px 0 24px;text-align:center;color:var(--muted);font-size:.88rem}
+  footer .foot-logos{display:flex;justify-content:center;gap:30px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+  footer .foot-logos img{height:56px;width:auto}
+  footer a{color:var(--white)}
+  footer .copy{margin-top:14px;font-size:.78rem;color:#7d82c0}
+
+  @media(max-width:640px){
+    .hero h2{font-size:1.7rem}
+    .rank-card{flex-direction:column}
+    .rank-badge{flex-basis:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <img src="assets/2000x-logo3trans.png" alt="2000x.net logo">
+      <div class="brand-text">
+        <h1>AIEE<span>E.net</span></h1>
+        <small>AI Tool Yellow Pages · Directory Ranking — by Com2000 · 2000x.net</small>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#directories">AI Directories</a></li>
+        <li><a href="#routers">Token Routers</a></li>
+        <li><a href="#payments">Crypto Payments</a></li>
+        <li><a href="#com2000">About</a></li>
+        <li><a href="#submit" class="btn" style="padding:8px 18px">Submit Listing</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="assets/com2000-2000x-rocket.png" alt="Com2000 2000x rocket logo">
+  <h2>The <em>AI Tool Yellow Pages</em> &amp; Ranking Directory</h2>
+  <p>AIEEE.net ranks the market leaders across the three domains that power the AI economy:
+     <b>AI Tool Directories &amp; Listing Platforms</b>, <b>AI Token Routers &amp; API Aggregators</b>, and
+     <b>Web3 Self-Hosted Crypto Payment Gateways</b> — curated by the Com2000.org / 2000x.net Web3 Accelerator.</p>
+  <a href="#directories" class="btn">Browse Rankings</a>
+  <a href="#submit" class="btn ghost">Submit Your AI Tool — Free</a>
+</div>
+
+<section id="directories">
+  <div class="container">
+    <div class="sec-head">
+      <h3><span class="num">1.</span> AI Tool Directories &amp; Listing Platforms</h3>
+      <p>These platforms dominate the AI tool discovery space and serve as primary benchmarks for monetization via sponsored listings, affiliate marketing, and featured slots.</p>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#1</div>
+      <div class="rank-body">
+        <h4><a href="https://theresanaiforthat.com/" target="_blank" rel="noopener">There's An AI For That</a></h4>
+        <p>The largest and most visited AI directory globally, featuring thousands of categorized AI tools.</p>
+        <div class="tags"><span class="tag">Directory</span><span class="tag">Largest Traffic</span></div>
+      </div>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#2</div>
+      <div class="rank-body">
+        <h4><a href="https://www.futurepedia.io/" target="_blank" rel="noopener">Futurepedia</a></h4>
+        <p>A premier media-focused AI directory offering tool collections, video guides, and verified listings.</p>
+        <div class="tags"><span class="tag">Directory</span><span class="tag">Media</span></div>
+      </div>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#3</div>
+      <div class="rank-body">
+        <h4><a href="https://www.futuretools.io/" target="_blank" rel="noopener">FutureTools</a></h4>
+        <p>Curated by Matt Wolfe, focusing on top AI tools with strong affiliate integration and content cross-promotion.</p>
+        <div class="tags"><span class="tag">Directory</span><span class="tag">Affiliate</span></div>
+      </div>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#4</div>
+      <div class="rank-body">
+        <h4><a href="https://www.producthunt.com/" target="_blank" rel="noopener">Product Hunt</a></h4>
+        <p>The global launchpad for software and AI products, where founders submit new releases daily.</p>
+        <div class="tags"><span class="tag">Launchpad</span><span class="tag">Community</span></div>
+      </div>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#5</div>
+      <div class="rank-body">
+        <h4><a href="https://supertools.therundown.ai/" target="_blank" rel="noopener">Supertools (The Rundown AI)</a></h4>
+        <p>Backed by The Rundown AI newsletter, leveraging high newsletter subscriber reach for tool promotions.</p>
+        <div class="tags"><span class="tag">Directory</span><span class="tag">Newsletter</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="routers" class="alt">
+  <div class="container">
+    <div class="sec-head">
+      <h3><span class="num">2.</span> AI Token Routers &amp; API Aggregators</h3>
+      <p>These platforms aggregate multiple AI models into unified API endpoints, offering credit management, load balancing, and wholesale token pricing.</p>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#1</div>
+      <div class="rank-body">
+        <h4><a href="https://openrouter.ai/" target="_blank" rel="noopener">OpenRouter</a></h4>
+        <p>Leading API aggregator enabling unified access and billing across hundreds of proprietary and open-source models.</p>
+        <div class="tags"><span class="tag">API Aggregator</span><span class="tag">Unified Billing</span></div>
+      </div>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#2</div>
+      <div class="rank-body">
+        <h4><a href="https://www.litellm.ai/" target="_blank" rel="noopener">LiteLLM Proxy</a></h4>
+        <p>Open-source AI gateway used to route, balance, budget, and meter token usage across multiple providers.</p>
+        <div class="tags"><span class="tag">Open Source</span><span class="tag">Gateway</span></div>
+      </div>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#3</div>
+      <div class="rank-body">
+        <h4><a href="https://www.together.ai/" target="_blank" rel="noopener">Together AI</a></h4>
+        <p>Cloud inference platform specializing in high-speed, cost-effective hosting for open-source LLMs.</p>
+        <div class="tags"><span class="tag">Inference Cloud</span><span class="tag">Open-Source LLM</span></div>
+      </div>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#4</div>
+      <div class="rank-body">
+        <h4><a href="https://groq.com/" target="_blank" rel="noopener">Groq Cloud</a></h4>
+        <p>High-speed LLM inference provider using LPU hardware to deliver low-latency responses at competitive developer rates.</p>
+        <div class="tags"><span class="tag">LPU</span><span class="tag">Low Latency</span></div>
+      </div>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#5</div>
+      <div class="rank-body">
+        <h4><a href="https://portkey.ai/" target="_blank" rel="noopener">Portkey.ai</a></h4>
+        <p>Enterprise AI control panel providing LLM routing, analytics, fallbacks, and cost optimization tools.</p>
+        <div class="tags"><span class="tag">Enterprise</span><span class="tag">Routing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="payments">
+  <div class="container">
+    <div class="sec-head">
+      <h3><span class="num">3.</span> Web3 &amp; Self-Hosted Crypto Payment Gateways</h3>
+      <p>These services enable e-commerce platforms and digital stores to accept non-custodial stablecoin payments (USDT / USDC) directly to merchant wallets.</p>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#1</div>
+      <div class="rank-body">
+        <h4><a href="https://nowpayments.io/" target="_blank" rel="noopener">NOWPayments</a></h4>
+        <p>Non-custodial crypto payment gateway supporting multi-chain USDT/USDC integration and checkout widgets.</p>
+        <div class="tags"><span class="tag">Non-Custodial</span><span class="tag">Multi-Chain</span></div>
+      </div>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#2</div>
+      <div class="rank-body">
+        <h4><a href="https://hel.io/" target="_blank" rel="noopener">Helio</a></h4>
+        <p>Web3 payment engine built for fast stablecoin transactions on Polygon, Ethereum, and Solana.</p>
+        <div class="tags"><span class="tag">Stablecoin</span><span class="tag">Solana</span></div>
+      </div>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#3</div>
+      <div class="rank-body">
+        <h4><a href="https://commerce.coinbase.com/" target="_blank" rel="noopener">Coinbase Commerce</a></h4>
+        <p>Enterprise crypto payment gateway facilitating seamless digital product and book purchases.</p>
+        <div class="tags"><span class="tag">Enterprise</span><span class="tag">Checkout</span></div>
+      </div>
+    </div>
+
+    <div class="rank-card">
+      <div class="rank-badge">#4</div>
+      <div class="rank-body">
+        <h4><a href="https://www.request.finance/" target="_blank" rel="noopener">Request Finance</a></h4>
+        <p>B2B Web3 financial platform designed for stablecoin invoicing, payments, and payroll.</p>
+        <div class="tags"><span class="tag">B2B</span><span class="tag">Invoicing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="com2000" class="alt">
+  <div class="container">
+    <div class="promo-grid">
+      <div>
+        <img src="assets/bmining-2000x-web.jpg" alt="Com2000 Board, Advisors & Management Team — BMining × 2000x.net" loading="lazy">
+      </div>
+      <div class="promo-text">
+        <h3>Powered by Com2000 · 2000x.net</h3>
+        <p>Com2000 Inc. — operator of <b>Com2000.org</b>, <b>Com2000.us</b> and <b>2000x.net</b> — is a pioneering AI &amp; Web4 incubator, accelerator, and integrator incorporated in Nevada, USA (SEC CIK 0001886086).</p>
+        <p>AIEEE.net extends the Com2000 ecosystem's <b>Free Web3 Project Directory Listing &amp; Yellow Pages</b> into the AI tool discovery space.</p>
+        <div class="fact-grid">
+          <div class="fact"><b>Incorporated</b><span>Oct 18, 2020 · Nevada, USA</span></div>
+          <div class="fact"><b>SEC CIK</b><span>0001886086</span></div>
+          <div class="fact"><b>SEC File No.</b><span>333-260491</span></div>
+          <div class="fact"><b>SIC Industry</b><span>7372 (Software)</span></div>
+        </div>
+        <p style="margin-top:16px">
+          <a href="https://com2000.us/" target="_blank" rel="noopener">com2000.us</a> ·
+          <a href="https://2000x.net" target="_blank" rel="noopener">2000x.net</a> ·
+          <a href="https://www.sec.gov/edgar/browse/?CIK=1886086" target="_blank" rel="noopener">SEC EDGAR</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="submit">
+  <div class="container" style="text-align:center">
+    <div class="sec-head">
+      <h3>Get Listed on AIEEE.net</h3>
+      <p>Submit your AI tool, token router, or Web3 payment project to our directory — sponsored by Com2000.org Web3 Incubator Accelerator + HKBA.club + ASEAN AI Blockchain Alliance AABA.asia · ASEANblock.org</p>
+    </div>
+    <a class="btn" href="https://Link1.in/com2000" target="_blank" rel="noopener">Submit Free Listing</a>
+    <a class="btn ghost" href="https://com2000.us/" target="_blank" rel="noopener">Visit Com2000.us</a>
+    <div style="margin-top:36px">
+      <img src="assets/2000x-logo-round.png" alt="2000x.net — 2000x rocket round logo" style="max-width:180px;width:100%">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-logos">
+      <img src="assets/com2000-2000x-rocket.png" alt="Com2000 rocket logo">
+      <img src="assets/2000x-logo3trans.png" alt="2000x.net logo">
+    </div>
+    <p>
+      <b>AIEEE.net</b> — AI Tool Yellow Pages &amp; Directory Ranking · A Com2000 / 2000x.net property<br>
+      Com2000, Inc. · 1575 W Horizon Ridge Pkwy #531401, Henderson, NV 89012, USA · Rep offices: Hong Kong, Malaysia, Vietnam, Thailand, Singapore, Dubai UAE
+    </p>
+    <p class="copy">© 2026 Com2000, Inc. All rights reserved. Listings reference third-party public information; all trademarks belong to their respective owners.</p>
+  </div>
+</footer>
+
+</body>
+</html>
