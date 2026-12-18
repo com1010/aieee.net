@@ -20,14 +20,16 @@ CREATE TABLE IF NOT EXISTS agents (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS review_queue (
-  id TEXT PRIMARY KEY,
+-- Review log: source of truth for the approve/reject admin page.
+-- status values in agents: pending | active | review_required | unreachable | deprecated
+CREATE TABLE IF NOT EXISTS agent_change_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
   agent_id TEXT NOT NULL,
-  reason TEXT NOT NULL,
-  current_json TEXT,
-  proposed_json TEXT,
-  status TEXT NOT NULL DEFAULT 'pending',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  old_data TEXT,
+  new_data TEXT,
+  change_type TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  reviewed INTEGER DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS crawl_log (
@@ -38,5 +40,5 @@ CREATE TABLE IF NOT EXISTS crawl_log (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE INDEX IF NOT EXISTS idx_agents_next_check ON agents(next_check);
-CREATE INDEX IF NOT EXISTS idx_review_status ON review_queue(status);
+CREATE INDEX IF NOT EXISTS idx_agents_status_last ON agents(status, last_crawled);
+CREATE INDEX IF NOT EXISTS idx_change_reviewed ON agent_change_log(reviewed);

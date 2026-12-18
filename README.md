@@ -44,7 +44,10 @@ and `CLOUDFLARE_API_TOKEN` (optional, enables the Cloudflare Pages deploy step).
 
 A Worker implementation is included under `worker/` for a database-backed version that does
 not depend on GitHub Actions. It uses the same fetch / LLM / compare flow, stores records in D1,
-and writes high-risk proposals to a `review_queue` table.
+and writes high-risk proposals to an `agent_change_log` table for manual approve/reject.
+Status values follow the simple lifecycle: `pending -> active -> review_required / unreachable / deprecated`.
+Each cron run takes only 3 due records (pending first, then unreachable retries, then records
+not crawled in 7 days) to stay inside the Worker execution limit.
 
 ```bash
 # 1. Create the D1 database and paste its database_id into worker/wrangler.toml
@@ -65,8 +68,9 @@ npx wrangler deploy
 
 Manual trigger: `GET https://<worker-domain>/trigger-crawl` with header
 `x-cron-secret: <CRON_SECRET>` when that secret is set. `GET /health` returns `ok`.
-The Worker checks up to 20 due records per run, respects `robots.txt`, uses Firecrawl only
-when configured, and routes significant price/status/name changes to `review_queue`.
+The Worker checks up to 3 due records per run, respects `robots.txt`, uses Firecrawl only
+when configured, and routes significant pricing/category/price/name/status changes to
+`agent_change_log` with `reviewed = 0`. Sites that fail twice are marked `unreachable`.
 
 Choose one path: the GitHub Actions pipeline updates JSON files in this repo; the Worker
 keeps state in D1 and would need its own read API/admin page before driving the public site.

@@ -1,7 +1,7 @@
 // AIeee.net directory updater - Cloudflare Worker + D1 + Cron + LLM.
 // Secrets: OPENROUTER_KEY (required), FIRECRAWL_API_KEY (optional), CRON_SECRET (optional).
 
-const BATCH_SIZE = 20;
+const BATCH_SIZE = 3;
 const USER_AGENT = 'AIeeeDirectoryBot/1.0 (+https://aieee.net/)';
 const LLM_MODEL = 'openai/gpt-4o-mini';
 
@@ -146,19 +146,18 @@ async function logOutcome(env, agentId, outcome, detail) {
 }
 
 async function queueReview(env, row, reason, current, proposed) {
-  const id = row.id + '-' + Date.now();
   await env.DB.prepare(
-    'INSERT OR REPLACE INTO review_queue (id, agent_id, reason, current_json, proposed_json) VALUES (?, ?, ?, ?, ?)'
-  ).bind(id, row.id, reason, JSON.stringify(current), JSON.stringify(proposed)).run();
+    'INSERT INTO agent_change_log (agent_id, old_data, new_data, change_type) VALUES (?, ?, ?, ?)'
+  ).bind(row.id, JSON.stringify(current), JSON.stringify(proposed), reason || 'major_change').run();
   await env.DB.prepare(
-    "UPDATE agents SET status = 'review_required', updated_at = CURRENT_TIMESTAMP WHERE id = ?"
+    "UPDATE agents SET status = 'review_required', last_crawled = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP WHERE id = ?"
   ).bind(row.id).run();
 }
 
 async function processRow(env, row, robotsCache) {
   if (!(await robotsAllowed(row.url, robotsCache))) {
     await env.DB.prepare(
-      'UPDATE agents SET next_check = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?'
+      'UPDATE agents SET last_crawled = CURRENT_TIMESTAMP, next_check = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?'
     ).bind(daysFromNow(7), row.id).run();
     await logOutcome(env, row.id, 'skipped', 'robots.txt disallows root');
     return;
@@ -169,13 +168,14 @@ async function processRow(env, row, robotsCache) {
     pageText = await fetchPage(row.url, env);
   } catch (error) {
     const failures = (row.consecutive_failures || 0) + 1;
+    await env.DB.prepare(
+      "UPDATE agents SET status = 'unreachable', consecutive_failures = ?, last_crawled = CURRENT_TIMESTAMP, next_check = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?"
+    ).bind(failures, daysFromNow(failures >= 2 ? 7 : 1), row.id).run();
     if (failures >= 2) {
-      await queueReview(env, row, 'Site unreachable twice',
-        { url: row.url, status: row.status }, { url: row.url, status: 'inactive' });
-    } else {
       await env.DB.prepare(
-        'UPDATE agents SET consecutive_failures = ?, next_check = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?'
-      ).bind(failures, daysFromNow(1), row.id).run();
+        'INSERT INTO agent_change_log (agent_id, old_data, new_data, change_type) VALUES (?, ?, ?, ?)'
+      ).bind(row.id, JSON.stringify({ url: row.url, status: row.status }),
+        JSON.stringify({ url: row.url, status: 'unreachable' }), 'unreachable').run();
     }
     await logOutcome(env, row.id, 'fetch_failed', error.message);
     return;
@@ -202,6 +202,14 @@ async function processRow(env, row, robotsCache) {
   const highRisk = [];
   if (proposed.name && row.name && proposed.name.toLowerCase() !== row.name.toLowerCase()) {
     highRisk.push({ reason: 'Product name changed', current: { name: row.name }, proposed: { name: proposed.name } });
+  }
+  if (row.pricing_model && proposed.pricing_model && row.pricing_model !== proposed.pricing_model) {
+    highRisk.push({ reason: 'Pricing model changed',
+      current: { pricing_model: row.pricing_model }, proposed: { pricing_model: proposed.pricing_model } });
+  }
+  if (row.category && proposed.category && row.category !== proposed.category) {
+    highRisk.push({ reason: 'Category changed',
+      current: { category: row.category }, proposed: { category: proposed.category } });
   }
   if (priceJump(row.price_text, proposed.price_text)) {
     highRisk.push({ reason: 'Price changed significantly',
@@ -243,9 +251,11 @@ async function processRow(env, row, robotsCache) {
 
 export async function runCrawlJob(env) {
   const { results } = await env.DB.prepare(
-    "SELECT * FROM agents WHERE status IN ('pending', 'active', 'review_required') " +
-    'AND (next_check IS NULL OR next_check <= CURRENT_TIMESTAMP) ' +
-    'ORDER BY next_check ASC LIMIT ?'
+    "SELECT * FROM agents WHERE status IN ('pending', 'active', 'unreachable') " +
+    'AND (status = \'pending\' OR status = \'unreachable\' OR last_crawled IS NULL ' +
+    "OR last_crawled < datetime('now','-7 day') OR next_check <= CURRENT_TIMESTAMP) " +
+    "ORDER BY CASE status WHEN 'pending' THEN 0 WHEN 'unreachable' THEN 1 ELSE 2 END, " +
+    'last_crawled ASC LIMIT ?'
   ).bind(BATCH_SIZE).all();
 
   const robotsCache = new Map();
