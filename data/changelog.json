@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "date": "2026-12-19",
+      "id": "init",
+      "summary": "Directory migrated to structured data with 14 manually verified listings.",
+      "changes": []
+    }
+  ]
+}

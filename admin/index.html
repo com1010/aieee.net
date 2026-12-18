@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>AIeee.net - Directory Review Queue</title>
+<style>
+  :root{--navy:#0a0a4e;--navy2:#12126e;--card:#161666;--accent:#ffd200;--muted:#c3c8f0;--white:#fff;--line:#3333a8}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--navy);color:var(--white);line-height:1.6;padding-bottom:60px}
+  a{color:var(--accent)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy2);border-bottom:3px solid var(--accent);padding:18px 0;margin-bottom:30px}
+  h1{font-size:1.6rem}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+  button{background:var(--accent);color:var(--navy);border:0;border-radius:20px;padding:9px 18px;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;color:var(--white);border:2px solid var(--line)}
+  button.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  button.danger{background:#e63946;color:#fff}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;color:var(--muted);font-size:.88rem;margin-bottom:20px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+  .item h2{font-size:1.08rem;margin-bottom:6px}
+  .reason{color:var(--accent);font-size:.86rem;margin-bottom:12px}
+  .diff{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .diff > div{background:#10105c;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.84rem;word-break:break-word}
+  .diff b{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .empty{text-align:center;color:var(--muted);padding:40px 0;border:1px dashed var(--line);border-radius:12px}
+  .status{font-size:.85rem;color:var(--muted);margin-top:10px}
+  @media(max-width:640px){.diff{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>ai<span>eee.net</span> - Directory Review Queue</h1>
+    <div class="sub">Approve or reject high-risk changes proposed by the automatic updater.</div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="note">
+    This page reads the public JSON files in <a href="../data/review-queue.json">data/review-queue.json</a>
+    and <a href="../data/agents.json">data/agents.json</a>. Decisions stay in this browser until you
+    download the updated files and replace the ones in the repository. Nothing is written to the server.
+  </div>
+  <div class="bar">
+    <button type="button" id="download-agents" disabled>Download updated agents.json</button>
+    <button type="button" class="ghost" id="download-queue" disabled>Download updated review-queue.json</button>
+    <button type="button" class="ghost" id="reset">Reset decisions</button>
+    <span class="status" id="status">Loading queue...</span>
+  </div>
+  <div id="queue"></div>
+</div>
+
+<script>
+(function () {
+  var agentsUrl = '../data/agents.json';
+  var queueUrl = '../data/review-queue.json';
+  var state = { dataset: null, queue: null, decisions: {} };
+
+  function esc(value) {
+    return String(value == null ? '-' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function pair(label, value) {
+    return '<div><b>' + esc(label) + '</b>' + esc(value) + '</div>';
+  }
+
+  function download(name, data) {
+    var blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
+    link.click();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+  }
+
+  function applyDecision(itemId, decision) {
+    state.decisions[itemId] = decision;
+    var item = state.queue.items.find(function (row) { return row.id === itemId; });
+    if (item) item.status = decision;
+    render();
+  }
+
+  function render() {
+    var host = document.getElementById('queue');
+    var pending = state.queue.items.filter(function (item) { return item.status === 'pending'; });
+    if (!pending.length) {
+      host.innerHTML = '<div class="empty">No pending reviews. The automatic updater is clear.</div>';
+    } else {
+      host.innerHTML = pending.map(function (item) {
+        var current = Object.keys(item.current || {}).map(function (key) {
+          return pair(key, item.current[key]);
+        }).join('');
+        var proposed = Object.keys(item.proposed || {}).map(function (key) {
+          return pair(key, item.proposed[key]);
+        }).join('');
+        return '<div class="item">' +
+          '<h2>' + esc(item.name) + ' <small>(' + esc(item.agent_id) + ')</small></h2>' +
+          '<div class="reason">Reason: ' + esc(item.reason) + ' | ' + esc(item.date) + '</div>' +
+          '<div class="diff"><div>' + current + '</div><div>' + proposed + '</div></div>' +
+          '<div class="actions">' +
+            '<button type="button" data-id="' + esc(item.id) + '" data-decision="approved">Approve</button>' +
+            '<button type="button" class="danger" data-id="' + esc(item.id) + '" data-decision="rejected">Reject</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    host.querySelectorAll('button[data-decision]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        applyDecision(button.getAttribute('data-id'), button.getAttribute('data-decision'));
+      });
+    });
+
+    var decisions = Object.keys(state.decisions).length;
+    document.getElementById('status').textContent =
+      state.queue.items.length + ' total, ' + pending.length + ' pending, ' + decisions + ' decided in this session';
+    document.getElementById('download-agents').disabled = !decisions;
+    document.getElementById('download-queue').disabled = !decisions;
+  }
+
+  function buildUpdatedAgents() {
+    var dataset = JSON.parse(JSON.stringify(state.dataset));
+    Object.keys(state.decisions).forEach(function (itemId) {
+      var decision = state.decisions[itemId];
+      var item = state.queue.items.find(function (row) { return row.id === itemId; });
+      if (!item) return;
+      var agent = dataset.agents.find(function (row) { return row.id === item.agent_id; });
+      if (!agent) return;
+      Object.keys(item.proposed || {}).forEach(function (key) { agent[key] = item.proposed[key]; });
+      agent.review_state = decision;
+      agent.last_checked = item.date;
+    });
+    return dataset;
+  }
+
+  function init() {
+    Promise.all([
+      fetch(agentsUrl, { cache: 'no-store' }).then(function (r) { return r.json(); }),
+      fetch(queueUrl, { cache: 'no-store' }).then(function (r) { return r.json(); })
+    ]).then(function (results) {
+      state.dataset = results[0];
+      state.queue = results[1];
+      render();
+      document.getElementById('download-agents').addEventListener('click', function () {
+        download('agents.json', buildUpdatedAgents());
+      });
+      document.getElementById('download-queue').addEventListener('click', function () {
+        download('review-queue.json', state.queue);
+      });
+      document.getElementById('reset').addEventListener('click', function () {
+        state.decisions = {};
+        fetch(queueUrl, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (fresh) {
+          state.queue = fresh;
+          render();
+        });
+      });
+    }).catch(function () {
+      document.getElementById('status').textContent = 'Unable to load JSON files. Check the data folder.';
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

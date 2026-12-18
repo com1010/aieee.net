@@ -1,0 +1,15 @@
+name = "aieee-directory-updater"
+main = "src/index.js"
+compatibility_date = "2026-12-19"
+
+# Create the D1 database first:
+#   npx wrangler d1 create aieee-directory
+# Then paste the returned database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "aieee-directory"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Daily check at 06:00 UTC (14:00 Hong Kong time)
+[triggers]
+crons = ["0 6 * * *"]

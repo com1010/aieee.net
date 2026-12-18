@@ -83,15 +83,55 @@
   footer a{color:var(--white)}
   footer .copy{margin-top:14px;font-size:.78rem;color:#7d82c0}
 
+  /* Data-driven directory */
+  .toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .toolbar-label{font-size:.85rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.6px}
+  #agent-search{flex:1 1 280px;min-width:220px;padding:10px 14px;border-radius:8px;border:1px solid #3a3aae;background:var(--card);color:var(--white);font-size:.95rem}
+  #agent-search::placeholder{color:#8d93cf}
+  .filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{background:#22228a;color:var(--muted);border:1px solid #3a3aae;border-radius:20px;padding:7px 14px;font-size:.8rem;font-weight:700;cursor:pointer}
+  .chip:hover{color:var(--white)}
+  .chip.is-active{background:var(--accent);color:var(--navy);border-color:var(--accent)}
+  .data-status{font-size:.78rem;color:var(--muted);margin-left:auto}
+  .meta-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .meta-item{background:#10105c;border:1px solid #3333a8;border-radius:12px;padding:2px 9px;font-size:.68rem;letter-spacing:.3px;color:var(--muted)}
+  .meta-item.status-active{color:#7df0b6;border-color:#277a55}
+  .meta-item.status-inactive,.meta-item.status-deprecated{color:#ff9b9b;border-color:#9b3535}
+  .meta-item.need-review{color:var(--accent);border-color:#8a7400}
+  .rank-empty{padding:22px;color:var(--muted);text-align:center;border:1px dashed #3a3aae;border-radius:12px}
+  .changelog-list{list-style:none;max-width:900px;margin:0 auto}
+  .changelog-list li{border-top:1px solid #2e2e9e;padding:14px 0;color:var(--muted);font-size:.92rem}
+  .changelog-list li:last-child{border-bottom:1px solid #2e2e9e}
+  .changelog-list b{color:var(--accent)}
   @media(max-width:640px){
     .hero h2{font-size:1.7rem}
     .rank-card{flex-direction:column}
     .rank-badge{flex-basis:auto}
   }
 </style>
+<!-- GA4 - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5BPT993Y7E"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5BPT993Y7E');
+</script>
 </head>
 <body>
 
+<!-- HKBA new book recommendation banner -->
+<style>
+.hkba-book-banner{background:#10131a;border-bottom:2px solid #c9a227;color:#ffffff;text-align:center;padding:12px 16px;font-family:Georgia,'Times New Roman',serif;line-height:1.7;font-size:15px;position:relative;z-index:99;}
+.hkba-book-banner a{color:#f5d67b;text-decoration:underline;}
+.hkba-book-banner .zh-bnr{font-family:SimSun,'Songti SC','Noto Serif SC',serif;font-size:calc(1em - 4px);font-weight:400;}
+</style>
+<div class="hkba-book-banner">
+  <strong>HKBA new book recommendation:</strong> <a href="https://rudao.org" target="_blank" rel="noopener"><span class="zh-bnr">儒道</span> RuDao.org - Beyond The Art of War</a><br>
+  - The Confucian Co-opetition Way to Balanced Profit and Enduring Partnerships.<br>
+  <span class="zh-bnr">儒道-超越孫子兵法-平衡利潤與長久夥伴關係的儒家競合之道,</span> Authored by <span class="zh-bnr">新書作者 唐儀</span> <a href="https://www.tonytong.cc" target="_blank" rel="noopener">www.TonyTong.cc</a>&nbsp; CoChairman of Hong Kong Blockchain Association HKBA.net
+</div>
+<!-- end book banner -->
 <header>
   <div class="container nav">
     <div class="brand">
@@ -106,6 +146,7 @@
         <li><a href="#directories">AI Directories</a></li>
         <li><a href="#routers">Token Routers</a></li>
         <li><a href="#payments">Crypto Payments</a></li>
+        <li><a href="#changelog">Changelog</a></li>
         <li><a href="#com2000">About</a></li>
         <li><a href="#submit" class="btn" style="padding:8px 18px">Submit Listing</a></li>
       </ul>
@@ -123,6 +164,22 @@
   <a href="#submit" class="btn ghost">Submit Your AI Tool — Free</a>
 </div>
 
+<section id="directory-tools" style="padding:26px 0;background:#10105c;border-bottom:1px solid #2e2e9e">
+  <div class="container">
+    <div class="toolbar">
+      <label for="agent-search" class="toolbar-label">Search the directory</label>
+      <input id="agent-search" type="search" placeholder="Name, feature, keyword..." autocomplete="off">
+      <div class="filter-chips">
+        <button type="button" class="chip is-active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="directories">Directories</button>
+        <button type="button" class="chip" data-filter="routers">Routers</button>
+        <button type="button" class="chip" data-filter="payments">Payments</button>
+      </div>
+      <span id="data-status" class="data-status">Loading structured data...</span>
+    </div>
+  </div>
+</section>
+
 <section id="directories">
   <div class="container">
     <div class="sec-head">
@@ -130,7 +187,9 @@
       <p>These platforms dominate the AI tool discovery space and serve as primary benchmarks for monetization via sponsored listings, affiliate marketing, and featured slots.</p>
     </div>
 
-    <div class="rank-card">
+    <!-- DATA-LIST:directories:START -->
+    <div class="rank-list" data-list="directories">
+      <div class="rank-card">
       <div class="rank-badge">#1</div>
       <div class="rank-body">
         <h4><a href="https://theresanaiforthat.com/" target="_blank" rel="noopener">There's An AI For That</a></h4>
@@ -174,6 +233,8 @@
         <div class="tags"><span class="tag">Directory</span><span class="tag">Newsletter</span></div>
       </div>
     </div>
+    <!-- DATA-LIST:directories:END -->
+    </div>
   </div>
 </section>
 
@@ -184,7 +245,9 @@
       <p>These platforms aggregate multiple AI models into unified API endpoints, offering credit management, load balancing, and wholesale token pricing.</p>
     </div>
 
-    <div class="rank-card">
+    <!-- DATA-LIST:routers:START -->
+    <div class="rank-list" data-list="routers">
+      <div class="rank-card">
       <div class="rank-badge">#1</div>
       <div class="rank-body">
         <h4><a href="https://openrouter.ai/" target="_blank" rel="noopener">OpenRouter</a></h4>
@@ -228,6 +291,8 @@
         <div class="tags"><span class="tag">Enterprise</span><span class="tag">Routing</span></div>
       </div>
     </div>
+    <!-- DATA-LIST:routers:END -->
+    </div>
   </div>
 </section>
 
@@ -238,7 +303,9 @@
       <p>These services enable e-commerce platforms and digital stores to accept non-custodial stablecoin payments (USDT / USDC) directly to merchant wallets.</p>
     </div>
 
-    <div class="rank-card">
+    <!-- DATA-LIST:payments:START -->
+    <div class="rank-list" data-list="payments">
+      <div class="rank-card">
       <div class="rank-badge">#1</div>
       <div class="rank-body">
         <h4><a href="https://nowpayments.io/" target="_blank" rel="noopener">NOWPayments</a></h4>
@@ -272,6 +339,8 @@
         <p>B2B Web3 financial platform designed for stablecoin invoicing, payments, and payroll.</p>
         <div class="tags"><span class="tag">B2B</span><span class="tag">Invoicing</span></div>
       </div>
+    </div>
+    <!-- DATA-LIST:payments:END -->
     </div>
   </div>
 </section>
@@ -316,6 +385,17 @@
   </div>
 </section>
 
+<section id="changelog">
+  <div class="container">
+    <div class="sec-head">
+      <h3><span class="num">4.</span> Directory Update Log</h3>
+      <p>Automated checks and review decisions are recorded here. Low-risk changes go live automatically; high-risk changes wait for approval.</p>
+    </div>
+    <ul id="changelog-list" class="changelog-list"></ul>
+    <p style="margin-top:18px;font-size:.85rem;color:var(--muted)">Review queue: <a href="admin/">/admin/</a> | Structured data: <a href="data/agents.json">agents.json</a></p>
+  </div>
+</section>
+
 <footer>
   <div class="container">
     <div class="foot-logos">
@@ -331,5 +411,113 @@
   </div>
 </footer>
 
+
+<script>
+(function () {
+  var DATA_URL = 'data/agents.json';
+  var LOG_URL = 'data/changelog.json';
+  var state = { query: '', filter: 'all', data: null };
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function card(agent) {
+    var tags = (agent.features || []).map(function (f) {
+      return '<span class="tag">' + esc(f) + '</span>';
+    }).join('');
+    var price = agent.price_text ? '<span class="meta-item">Pricing: ' + esc(agent.price_text) + '</span>' : '';
+    var stateClass = 'status-' + esc(agent.status || 'active');
+    var review = agent.review_state === 'pending' ? '<span class="meta-item need-review">Review pending</span>' : '';
+    return '<div class="rank-card">' +
+      '<div class="rank-badge">#' + esc(agent.rank) + '</div>' +
+      '<div class="rank-body">' +
+        '<h4><a href="' + esc(agent.url) + '" target="_blank" rel="noopener">' + esc(agent.name) + '</a></h4>' +
+        '<p>' + esc(agent.short_description) + '</p>' +
+        '<div class="meta-line">' +
+          '<span class="meta-item ' + stateClass + '">' + esc(agent.status || 'active') + '</span>' +
+          '<span class="meta-item">Confidence: ' + esc(agent.confidence || 'manual') + '</span>' +
+          '<span class="meta-item">Checked ' + esc(agent.last_checked || '-') + '</span>' + price + review +
+        '</div>' +
+        '<div class="tags">' + tags + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function render() {
+    if (!state.data) return;
+    var q = state.query.trim().toLowerCase();
+    var lists = document.querySelectorAll('[data-list]');
+    var shown = 0;
+    lists.forEach(function (list) {
+      var category = list.getAttribute('data-list');
+      var visible = state.data.agents.filter(function (agent) {
+        if (state.filter !== 'all' && agent.category !== state.filter) return false;
+        if (category !== agent.category) return false;
+        if (!q) return true;
+        var haystack = [agent.name, agent.short_description, agent.url]
+          .concat(agent.features || []).join(' ').toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+      visible.sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); });
+      list.innerHTML = visible.map(card).join('') ||
+        '<div class="rank-empty">No listings match the current filters.</div>';
+      shown += visible.length;
+    });
+    var status = document.getElementById('data-status');
+    if (status) {
+      status.textContent = shown + ' listing' + (shown === 1 ? '' : 's') +
+        ' shown | Data updated ' + (state.data.updated_at || '-');
+    }
+  }
+
+  function loadLog() {
+    fetch(LOG_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var list = document.getElementById('changelog-list');
+        if (!list || !data || !data.events) return;
+        list.innerHTML = data.events.slice(0, 20).map(function (event) {
+          var detail = (event.changes || []).join('; ');
+          return '<li><b>' + esc(event.date) + '</b> - ' + esc(event.summary) +
+            (detail ? '<br>' + esc(detail) : '') + '</li>';
+        }).join('');
+      }).catch(function () {});
+  }
+
+  function init() {
+    var input = document.getElementById('agent-search');
+    if (input) {
+      input.addEventListener('input', function () { state.query = input.value; render(); });
+    }
+    document.querySelectorAll('[data-filter]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        state.filter = button.getAttribute('data-filter');
+        document.querySelectorAll('[data-filter]').forEach(function (b) { b.classList.remove('is-active'); });
+        button.classList.add('is-active');
+        render();
+      });
+    });
+    loadLog();
+    fetch(DATA_URL, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('data unavailable'); return r.json(); })
+      .then(function (data) {
+        state.data = data;
+        render();
+      })
+      .catch(function () {
+        var status = document.getElementById('data-status');
+        if (status) status.textContent = 'Structured data unavailable - showing static listings';
+      });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 </body>
 </html>
