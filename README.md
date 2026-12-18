@@ -94,8 +94,7 @@ aieee.net/
 └── assets/
     ├── com2000-2000x-rocket.png   # Com2000 rocket logo (hero + footer)
     ├── 2000x-logo3trans.png       # 2000x transparent logo (header + footer)
-    ├── 2000x-logo-round.png       # 2000x round blue logo (favicon + submit section)
-    └── bmining-2000x-web.jpg      # BMining × 2000x board/team banner (About section)
+    └── 2000x-logo-round.png       # 2000x round blue logo (favicon + submit section)
 ```
 
 ## Deploy to GitHub
