@@ -1,0 +1,93 @@
+name: Submit a free listing
+description: Submit your AI tool, token router, or Web3 payment project to the aieee.net directory.
+title: "[Listing] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for submitting to **aieee.net** - the AI Tool Yellow Pages by Com2000 / 2000x.net.
+
+        Please fill in the fields below. Your submission will be reviewed and, if approved, added to
+        `data/agents.json` through our normal directory update pipeline.
+
+  - type: input
+    id: tool_name
+    attributes:
+      label: Tool / project name
+      description: The exact name you want shown in the directory.
+      placeholder: e.g. OpenRouter
+    validations:
+      required: true
+
+  - type: input
+    id: website_url
+    attributes:
+      label: Website URL
+      description: Full public URL, including https://.
+      placeholder: https://example.com
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Which directory section should this listing appear in?
+      options:
+        - Directories (AI tool directories & listing platforms)
+        - Routers (AI token routers & API aggregators)
+        - Payments (Web3 crypto payment gateways)
+    validations:
+      required: true
+
+  - type: textarea
+    id: short_description
+    attributes:
+      label: Short description
+      description: One or two sentences, written in English, describing what the tool does.
+      placeholder: A concise, factual description for the directory card.
+    validations:
+      required: true
+      min_length: 20
+      max_length: 300
+
+  - type: input
+    id: features
+    attributes:
+      label: Key features / tags
+      description: Optional. Comma-separated short tags shown on the listing card.
+      placeholder: Unified Billing, Open Source, Low Latency
+    validations:
+      required: false
+
+  - type: input
+    id: price_text
+    attributes:
+      label: Pricing summary
+      description: Optional. Short factual pricing hint, e.g. "Free tier + pay as you go".
+    validations:
+      required: false
+
+  - type: input
+    id: contact_email
+    attributes:
+      label: Contact email
+      description: Optional. Only used if we need to clarify your submission.
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Optional. Add context, launch date, or links you would like us to check.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I confirm the information above is accurate and I am authorized to submit this listing.
+          required: true
