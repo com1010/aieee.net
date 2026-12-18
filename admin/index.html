@@ -5,39 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <title>AIeee.net - Directory Review Queue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#0a0a4e;--navy2:#12126e;--card:#161666;--accent:#ffd200;--muted:#c3c8f0;--white:#fff;--line:#3333a8}
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f8fafc;
+    --ink:#0f1729;
+    --ink-2:#334155;
+    --muted:#64748b;
+    --muted-2:#94a3b8;
+    --line:#e5e7eb;
+    --line-strong:#d6dce5;
+    --primary:#3960ef;
+    --primary-dark:#2b4bd4;
+    --primary-soft:#eef2ff;
+    --accent:#7624f4;
+    --green:#008a5c;
+    --red:#d92d20;
+    --radius:14px;
+    --shadow-sm:0 1px 2px rgba(15,23,41,.04),0 4px 12px rgba(15,23,41,.04);
+    --shadow-md:0 12px 32px rgba(15,23,41,.09);
+  }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--navy);color:var(--white);line-height:1.6;padding-bottom:60px}
-  a{color:var(--accent)}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-  header{background:var(--navy2);border-bottom:3px solid var(--accent);padding:18px 0;margin-bottom:30px}
-  h1{font-size:1.6rem}
-  h1 span{color:var(--accent)}
-  .sub{color:var(--muted);font-size:.9rem;margin-top:4px}
-  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
-  button{background:var(--accent);color:var(--navy);border:0;border-radius:20px;padding:9px 18px;font-weight:700;cursor:pointer}
-  button.ghost{background:transparent;color:var(--white);border:2px solid var(--line)}
-  button.ghost:hover{border-color:var(--accent);color:var(--accent)}
-  button.danger{background:#e63946;color:#fff}
-  .note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;color:var(--muted);font-size:.88rem;margin-bottom:20px}
-  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+  body{font-family:'Plus Jakarta Sans',Inter,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px;padding-bottom:70px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:var(--primary);text-decoration:none;font-weight:600}
+  a:hover{text-decoration:underline}
+  h1,h2{letter-spacing:-.04em;line-height:1.2}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  header{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:32px}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  h1{font-size:1.5rem}
+  h1 span{color:var(--primary)}
+  .sub{color:var(--muted);font-size:.86rem;margin-top:4px}
+  .back-link{font-size:.82rem;border:1px solid var(--line-strong);border-radius:999px;padding:8px 16px;color:var(--ink-2);font-weight:700;background:#fff}
+  .back-link:hover{border-color:var(--primary);color:var(--primary);text-decoration:none}
+
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
+  button{background:var(--primary);color:#fff;border:1px solid transparent;border-radius:999px;padding:10px 18px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+  button:hover:not(:disabled){background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 8px 18px rgba(57,96,239,.2)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.ghost{background:#fff;color:var(--ink-2);border-color:var(--line-strong)}
+  button.ghost:hover:not(:disabled){background:var(--bg-soft);border-color:var(--primary);color:var(--primary);box-shadow:none}
+  button.danger{background:#fff;color:var(--red);border-color:#f3c2bd}
+  button.danger:hover:not(:disabled){background:#fff2f0;border-color:var(--red);color:var(--red);box-shadow:none}
+  .status{font-size:.8rem;color:var(--muted);margin-left:auto;font-weight:600}
+
+  .note{background:var(--primary-soft);border:1px solid #dbe3ff;border-radius:var(--radius);padding:15px 18px;color:var(--ink-2);font-size:.86rem;margin-bottom:22px}
+  .note a{color:var(--primary)}
+
+  .item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
   .item h2{font-size:1.08rem;margin-bottom:6px}
-  .reason{color:var(--accent);font-size:.86rem;margin-bottom:12px}
-  .diff{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-  .diff > div{background:#10105c;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.84rem;word-break:break-word}
-  .diff b{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+  .item h2 small{font-size:.72rem;color:var(--muted-2);font-weight:600;letter-spacing:.02em}
+  .reason{color:#a35c00;background:#fff8e8;border:1px solid #f3dfae;border-radius:8px;padding:7px 11px;font-size:.82rem;margin-bottom:14px;font-weight:600}
+  .diff{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .diff > div{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.82rem;word-break:break-word;color:var(--ink-2)}
+  .diff b{display:block;color:var(--primary);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px;font-weight:800}
   .actions{display:flex;gap:8px;flex-wrap:wrap}
-  .empty{text-align:center;color:var(--muted);padding:40px 0;border:1px dashed var(--line);border-radius:12px}
-  .status{font-size:.85rem;color:var(--muted);margin-top:10px}
-  @media(max-width:640px){.diff{grid-template-columns:1fr}}
+  .empty{text-align:center;color:var(--muted);padding:48px 20px;border:1px dashed var(--line-strong);border-radius:var(--radius);background:#fff;font-weight:600}
+  footer{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;color:var(--muted-2);font-size:.76rem;text-align:center}
+
+  @media(max-width:640px){
+    .diff{grid-template-columns:1fr}
+    .status{margin-left:0;width:100%}
+  }
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <h1>ai<span>eee.net</span> - Directory Review Queue</h1>
-    <div class="sub">Approve or reject high-risk changes proposed by the automatic updater.</div>
+  <div class="wrap header-inner">
+    <div>
+      <h1>ai<span>eee.net</span> - Directory Review Queue</h1>
+      <div class="sub">Approve or reject high-risk changes proposed by the automatic updater.</div>
+    </div>
+    <a class="back-link" href="../">Back to directory</a>
   </div>
 </header>
 <div class="wrap">
@@ -53,6 +96,7 @@
     <span class="status" id="status">Loading queue...</span>
   </div>
   <div id="queue"></div>
+  <footer>ai<span style="color:var(--primary)">eee.net</span> · Directory review workspace · A Com2000 / 2000x.net property</footer>
 </div>
 
 <script>

@@ -10,103 +10,161 @@
 <meta property="og:title" content="aieee.net — AI Tool Yellow Pages & Directory Ranking">
 <meta property="og:description" content="Ranked guide to AI tool directories, AI token routers, and Web3 crypto payment gateways. Powered by Com2000 · 2000x.net">
 <meta property="og:image" content="assets/com2000-2000x-rocket.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#0a0a4e; --navy2:#12126e; --navy3:#1a1a8c;
-    --accent:#ffd200; --red:#e63946; --white:#ffffff;
-    --muted:#c3c8f0; --card:#161666;
+    --bg:#ffffff;
+    --bg-soft:#f8fafc;
+    --bg-warm:#fdfcfb;
+    --ink:#0f1729;
+    --ink-2:#334155;
+    --muted:#64748b;
+    --muted-2:#94a3b8;
+    --line:#e5e7eb;
+    --line-strong:#d6dce5;
+    --primary:#3960ef;
+    --primary-dark:#2b4bd4;
+    --primary-soft:#eef2ff;
+    --accent:#7624f4;
+    --accent-soft:#f5efff;
+    --amber:#f99c00;
+    --green:#008a5c;
+    --red:#d92d20;
+    --radius:14px;
+    --shadow-sm:0 1px 2px rgba(15,23,41,.04),0 4px 12px rgba(15,23,41,.04);
+    --shadow-md:0 12px 32px rgba(15,23,41,.09);
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:var(--navy);color:var(--white);line-height:1.6}
-  a{color:var(--accent);text-decoration:none}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{font-family:'Plus Jakarta Sans',Inter,'Segoe UI',Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:var(--primary);text-decoration:none}
   a:hover{text-decoration:underline}
-  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,h4{line-height:1.18;letter-spacing:-.035em;font-weight:800}
+  .container{max-width:1140px;margin:0 auto;padding:0 24px}
 
   /* Header */
-  header{background:var(--navy2);border-bottom:3px solid var(--accent);position:sticky;top:0;z-index:100}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;flex-wrap:wrap;gap:10px}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:12px}
-  .brand img{height:52px;width:auto}
-  .brand-text h1{font-size:1.7rem;letter-spacing:1px}
-  .brand-text h1 span{color:var(--accent);font-size:1.15rem}
-  .brand-text small{color:var(--muted);font-size:.75rem;display:block;margin-top:-4px}
-  nav ul{list-style:none;display:flex;gap:18px;flex-wrap:wrap}
-  nav a{color:var(--white);font-weight:600;font-size:.92rem}
-  nav a:hover{color:var(--accent);text-decoration:none}
+  .brand img{height:44px;width:auto}
+  .brand-text h1{font-size:1.35rem;line-height:1.1;letter-spacing:-.05em}
+  .brand-text h1 span{color:var(--primary)}
+  .brand-text small{display:block;color:var(--muted);font-size:.66rem;font-weight:600;letter-spacing:.01em;margin-top:2px}
+  nav ul{list-style:none;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  nav a{color:var(--ink-2);font-weight:600;font-size:.86rem}
+  nav a:hover{color:var(--primary);text-decoration:none}
+  .btn{display:inline-block;background:var(--primary);color:#fff;font-weight:700;font-size:.86rem;padding:11px 22px;border-radius:999px;border:1px solid transparent;transition:transform .15s,background .15s,box-shadow .15s;text-decoration:none;white-space:nowrap}
+  .btn:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 8px 18px rgba(57,96,239,.22);text-decoration:none;color:#fff}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+  .btn.ghost:hover{background:var(--bg-soft);border-color:var(--primary);color:var(--primary);box-shadow:none}
+  .btn.dark{background:var(--ink)}
+  .btn.dark:hover{background:var(--accent);box-shadow:0 8px 18px rgba(118,36,244,.2)}
 
   /* Hero */
-  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 60%,#2a2ab0 100%);text-align:center;padding:70px 20px 60px}
-  .hero img{max-width:220px;width:100%;margin-bottom:18px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}
-  .hero h2{font-size:2.4rem;margin-bottom:12px}
-  .hero h2 em{color:var(--accent);font-style:normal}
-  .hero p{max-width:760px;margin:0 auto 26px;color:var(--muted);font-size:1.08rem}
-  .btn{display:inline-block;background:var(--accent);color:var(--navy);font-weight:700;padding:12px 28px;border-radius:30px;margin:4px 8px;transition:transform .15s}
-  .btn:hover{transform:translateY(-2px);text-decoration:none}
-  .btn.ghost{background:transparent;color:var(--white);border:2px solid var(--white)}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fbfcff 0%,#ffffff 100%);padding:82px 0 64px;border-bottom:1px solid var(--line)}
+  .hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 320px at 88% 8%,rgba(118,36,244,.09),transparent 70%),radial-gradient(560px 300px at 8% 36%,rgba(57,96,239,.10),transparent 70%)}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--primary)}
+  .eyebrow:before{content:"";width:22px;height:2px;background:var(--primary);border-radius:2px}
+  .hero h2{font-size:clamp(2.2rem,4.6vw,3.5rem);margin:18px 0 20px;letter-spacing:-.05em}
+  .hero h2 em{color:var(--primary);font-style:normal}
+  .hero p{color:var(--muted);font-size:1.02rem;max-width:650px}
+  .hero p b{color:var(--ink-2);font-weight:700}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .hero-art{display:flex;align-items:center;justify-content:center}
+  .hero-art .art-card{width:100%;max-width:340px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow-md);text-align:center;transform:rotate(2deg)}
+  .hero-art img{max-width:100%;width:260px;height:auto;display:block;margin:0 auto}
+  .hero-art .art-label{margin-top:14px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--muted-2)}
+  .stats{display:flex;gap:38px;flex-wrap:wrap;margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}
+  .stats b{display:block;font-size:1.55rem;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+  .stats span{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-top:2px}
 
   /* Sections */
-  section{padding:56px 0}
-  section.alt{background:var(--navy2)}
-  .sec-head{text-align:center;margin-bottom:36px}
-  .sec-head h3{font-size:1.9rem;margin-bottom:8px}
-  .sec-head h3 .num{color:var(--accent)}
-  .sec-head p{color:var(--muted);max-width:820px;margin:0 auto}
+  section{padding:72px 0}
+  section.alt{background:var(--bg-soft)}
+  .sec-head{margin-bottom:32px}
+  .sec-head h3{font-size:clamp(1.6rem,3vw,2.15rem);margin-top:10px}
+  .sec-head h3 .num{color:var(--primary);margin-right:8px}
+  .sec-head p{color:var(--muted);max-width:820px;margin-top:10px;font-size:.96rem}
 
   /* Ranking cards */
-  .rank-card{display:flex;gap:18px;background:var(--card);border:1px solid #2e2e9e;border-radius:14px;padding:20px;margin-bottom:16px;align-items:flex-start;transition:border-color .15s,transform .15s}
-  .rank-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-  .rank-badge{flex:0 0 56px;height:56px;border-radius:50%;background:var(--accent);color:var(--navy);font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
-  .rank-card:nth-child(1) .rank-badge{background:var(--red);color:#fff}
-  .rank-body h4{font-size:1.15rem;margin-bottom:4px}
-  .rank-body h4 a{color:var(--white)}
-  .rank-body h4 a:hover{color:var(--accent)}
-  .rank-body p{color:var(--muted);font-size:.95rem}
-  .tags{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
-  .tag{background:#22228a;color:var(--accent);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
-
-  /* Promo */
-  .promo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center}
-  .promo-grid img{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-  .promo-text h3{font-size:1.7rem;margin-bottom:12px}
-  .promo-text p{color:var(--muted);margin-bottom:10px}
-  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
-  .fact{background:var(--card);border:1px solid #2e2e9e;border-radius:10px;padding:14px}
-  .fact b{display:block;color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
-  .fact span{font-size:.92rem}
-
-  /* Footer */
-  footer{background:#06063a;border-top:3px solid var(--accent);padding:40px 0 24px;text-align:center;color:var(--muted);font-size:.88rem}
-  footer .foot-logos{display:flex;justify-content:center;gap:30px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
-  footer .foot-logos img{height:56px;width:auto}
-  footer a{color:var(--white)}
-  footer .copy{margin-top:14px;font-size:.78rem;color:#7d82c0}
+  .rank-list{display:grid;gap:14px}
+  .rank-card{display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;align-items:flex-start;box-shadow:var(--shadow-sm);transition:border-color .18s,transform .18s,box-shadow .18s}
+  .rank-card:hover{border-color:rgba(57,96,239,.45);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .rank-badge{flex:0 0 46px;height:46px;border-radius:12px;background:var(--primary-soft);color:var(--primary);font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;letter-spacing:-.03em}
+  .rank-card:first-child .rank-badge{background:#fff3e0;color:#b75000}
+  .rank-body h4{font-size:1.06rem;letter-spacing:-.025em}
+  .rank-body h4 a{color:var(--ink)}
+  .rank-body h4 a:hover{color:var(--primary)}
+  .rank-body p{color:var(--muted);font-size:.92rem;margin-top:5px}
+  .tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+  .tag{background:#f1f5f9;color:#475569;font-size:.66rem;font-weight:700;padding:4px 10px;border-radius:6px;text-transform:uppercase;letter-spacing:.05em}
 
   /* Data-driven directory */
-  .toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .toolbar-label{font-size:.85rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.6px}
-  #agent-search{flex:1 1 280px;min-width:220px;padding:10px 14px;border-radius:8px;border:1px solid #3a3aae;background:var(--card);color:var(--white);font-size:.95rem}
-  #agent-search::placeholder{color:#8d93cf}
-  .filter-chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{background:#22228a;color:var(--muted);border:1px solid #3a3aae;border-radius:20px;padding:7px 14px;font-size:.8rem;font-weight:700;cursor:pointer}
-  .chip:hover{color:var(--white)}
-  .chip.is-active{background:var(--accent);color:var(--navy);border-color:var(--accent)}
-  .data-status{font-size:.78rem;color:var(--muted);margin-left:auto}
-  .meta-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .meta-item{background:#10105c;border:1px solid #3333a8;border-radius:12px;padding:2px 9px;font-size:.68rem;letter-spacing:.3px;color:var(--muted)}
-  .meta-item.status-active{color:#7df0b6;border-color:#277a55}
-  .meta-item.status-inactive,.meta-item.status-deprecated{color:#ff9b9b;border-color:#9b3535}
-  .meta-item.need-review{color:var(--accent);border-color:#8a7400}
-  .rank-empty{padding:22px;color:var(--muted);text-align:center;border:1px dashed #3a3aae;border-radius:12px}
+  #directory-tools{background:var(--bg-warm);border-bottom:1px solid var(--line);padding:24px 0}
+  .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .toolbar-label{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  #agent-search{flex:1 1 300px;min-width:220px;padding:11px 15px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:.9rem;box-shadow:var(--shadow-sm)}
+  #agent-search::placeholder{color:var(--muted-2)}
+  #agent-search:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(57,96,239,.12)}
+  .filter-chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{background:#fff;color:var(--ink-2);border:1px solid var(--line-strong);border-radius:999px;padding:8px 16px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--primary);color:var(--primary)}
+  .chip.is-active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .data-status{font-size:.74rem;color:var(--muted);margin-left:auto}
+  .meta-line{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .meta-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:2px 8px;font-size:.66rem;letter-spacing:.02em;color:var(--muted);font-weight:600}
+  .meta-item.status-active{color:var(--green);border-color:#a9e5cd;background:#ebfaf3}
+  .meta-item.status-inactive,.meta-item.status-deprecated{color:var(--red);border-color:#f5c2bd;background:#fff2f0}
+  .meta-item.need-review{color:#a35c00;border-color:#f3d59a;background:#fff8e8}
+  .rank-empty{padding:24px;color:var(--muted);text-align:center;border:1px dashed var(--line-strong);border-radius:var(--radius);background:#fff}
+
+  /* Promo */
+  .promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .promo-grid img{width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow-md)}
+  .promo-text h3{font-size:1.7rem;margin-bottom:14px}
+  .promo-text p{color:var(--muted);margin-bottom:12px}
+  .promo-text p b{color:var(--ink-2)}
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow-sm)}
+  .fact b{display:block;color:var(--primary);font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;font-weight:800}
+  .fact span{font-size:.88rem;color:var(--ink-2);font-weight:600}
+
+  /* Submit */
+  #submit{background:linear-gradient(135deg,var(--primary-soft) 0%,#fff 60%,var(--accent-soft) 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #submit .sec-head{margin-bottom:22px}
+  #submit .sec-head h3{margin-top:0}
+
+  /* Changelog */
   .changelog-list{list-style:none;max-width:900px;margin:0 auto}
-  .changelog-list li{border-top:1px solid #2e2e9e;padding:14px 0;color:var(--muted);font-size:.92rem}
-  .changelog-list li:last-child{border-bottom:1px solid #2e2e9e}
-  .changelog-list b{color:var(--accent)}
+  .changelog-list li{border-top:1px solid var(--line);padding:14px 2px;color:var(--muted);font-size:.9rem}
+  .changelog-list li:last-child{border-bottom:1px solid var(--line)}
+  .changelog-list b{color:var(--ink);font-weight:700}
+
+  /* Footer */
+  footer{background:var(--bg-soft);border-top:1px solid var(--line);padding:48px 0 26px;text-align:center;color:var(--muted);font-size:.85rem}
+  footer .foot-logos{display:flex;justify-content:center;gap:28px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+  footer .foot-logos img{height:50px;width:auto}
+  footer p{line-height:1.8}
+  footer a{color:var(--ink-2);font-weight:600}
+  footer a:hover{color:var(--primary)}
+  footer .copy{margin-top:10px;font-size:.76rem;color:var(--muted-2)}
+
+  @media(max-width:860px){
+    .hero-inner{grid-template-columns:1fr;gap:34px}
+    .hero-art .art-card{transform:none;max-width:280px}
+    .promo-grid{grid-template-columns:1fr;gap:28px}
+    .data-status{margin-left:0;width:100%}
+  }
   @media(max-width:640px){
-    .hero h2{font-size:1.7rem}
-    .rank-card{flex-direction:column}
+    .hero{padding:60px 0 48px}
+    .hero h2{font-size:2.1rem}
+    section{padding:56px 0}
+    .rank-card{flex-direction:column;gap:12px}
     .rank-badge{flex-basis:auto}
+    nav ul{gap:14px}
   }
 </style>
 <!-- GA4 - Google Analytics -->
@@ -122,9 +180,9 @@ gtag('config', 'G-5BPT993Y7E');
 
 <!-- HKBA new book recommendation banner -->
 <style>
-.hkba-book-banner{background:#10131a;border-bottom:2px solid #c9a227;color:#ffffff;text-align:center;padding:12px 16px;font-family:Georgia,'Times New Roman',serif;line-height:1.7;font-size:15px;position:relative;z-index:99;}
-.hkba-book-banner a{color:#f5d67b;text-decoration:underline;}
-.hkba-book-banner .zh-bnr{font-family:SimSun,'Songti SC','Noto Serif SC',serif;font-size:calc(1em - 4px);font-weight:400;}
+.hkba-book-banner{background:#fff8e8;border-bottom:1px solid #f3dfae;color:#5a4718;text-align:center;padding:11px 16px;font-family:Georgia,'Times New Roman',serif;line-height:1.65;font-size:14px;position:relative;z-index:99}
+.hkba-book-banner a{color:#a35c00;text-decoration:underline;font-weight:600}
+.hkba-book-banner .zh-bnr{font-family:SimSun,'Songti SC','Noto Serif SC',serif;font-size:calc(1em - 3px);font-weight:400}
 </style>
 <div class="hkba-book-banner">
   <strong>HKBA new book recommendation:</strong> <a href="https://rudao.org" target="_blank" rel="noopener"><span class="zh-bnr">儒道</span> RuDao.org - Beyond The Art of War</a><br>
@@ -132,6 +190,7 @@ gtag('config', 'G-5BPT993Y7E');
   <span class="zh-bnr">儒道-超越孫子兵法-平衡利潤與長久夥伴關係的儒家競合之道,</span> Authored by <span class="zh-bnr">新書作者 唐儀</span> <a href="https://www.tonytong.cc" target="_blank" rel="noopener">www.TonyTong.cc</a>&nbsp; CoChairman of Hong Kong Blockchain Association HKBA.net
 </div>
 <!-- end book banner -->
+
 <header>
   <div class="container nav">
     <div class="brand">
@@ -148,23 +207,40 @@ gtag('config', 'G-5BPT993Y7E');
         <li><a href="#payments">Crypto Payments</a></li>
         <li><a href="#changelog">Changelog</a></li>
         <li><a href="#com2000">About</a></li>
-        <li><a href="#submit" class="btn" style="padding:8px 18px">Submit Listing</a></li>
+        <li><a href="#submit" class="btn" style="padding:9px 18px">Submit Listing</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <div class="hero">
-  <img src="assets/com2000-2000x-rocket.png" alt="Com2000 2000x rocket logo">
-  <h2>The <em>AI Tool Yellow Pages</em> &amp; Ranking Directory</h2>
-  <p>aieee.net ranks the market leaders across the three domains that power the AI economy:
-     <b>AI Tool Directories &amp; Listing Platforms</b>, <b>AI Token Routers &amp; API Aggregators</b>, and
-     <b>Web3 Self-Hosted Crypto Payment Gateways</b> — curated by the Com2000.org / 2000x.net Web3 Accelerator.</p>
-  <a href="#directories" class="btn">Browse Rankings</a>
-  <a href="#submit" class="btn ghost">Submit Your AI Tool — Free</a>
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow">AI Tool Yellow Pages</span>
+      <h2>The <em>AI Tool Yellow Pages</em> &amp; Ranking Directory</h2>
+      <p>aieee.net ranks the market leaders across the three domains that power the AI economy:
+         <b>AI Tool Directories &amp; Listing Platforms</b>, <b>AI Token Routers &amp; API Aggregators</b>, and
+         <b>Web3 Self-Hosted Crypto Payment Gateways</b> — curated by the Com2000.org / 2000x.net Web3 Accelerator.</p>
+      <div class="hero-actions">
+        <a href="#directories" class="btn">Browse Rankings</a>
+        <a href="#submit" class="btn ghost">Submit Your AI Tool — Free</a>
+      </div>
+      <div class="stats">
+        <div><b>03</b><span>Categories</span></div>
+        <div><b>14</b><span>Curated listings</span></div>
+        <div><b>Weekly</b><span>Data refresh</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="art-card">
+        <img src="assets/com2000-2000x-rocket.png" alt="Com2000 2000x rocket logo">
+        <div class="art-label">Curated by Com2000 · 2000x.net</div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<section id="directory-tools" style="padding:26px 0;background:#10105c;border-bottom:1px solid #2e2e9e">
+<section id="directory-tools">
   <div class="container">
     <div class="toolbar">
       <label for="agent-search" class="toolbar-label">Search the directory</label>
@@ -183,6 +259,7 @@ gtag('config', 'G-5BPT993Y7E');
 <section id="directories">
   <div class="container">
     <div class="sec-head">
+      <span class="eyebrow">Category 01</span>
       <h3><span class="num">1.</span> AI Tool Directories &amp; Listing Platforms</h3>
       <p>These platforms dominate the AI tool discovery space and serve as primary benchmarks for monetization via sponsored listings, affiliate marketing, and featured slots.</p>
     </div>
@@ -241,6 +318,7 @@ gtag('config', 'G-5BPT993Y7E');
 <section id="routers" class="alt">
   <div class="container">
     <div class="sec-head">
+      <span class="eyebrow">Category 02</span>
       <h3><span class="num">2.</span> AI Token Routers &amp; API Aggregators</h3>
       <p>These platforms aggregate multiple AI models into unified API endpoints, offering credit management, load balancing, and wholesale token pricing.</p>
     </div>
@@ -299,6 +377,7 @@ gtag('config', 'G-5BPT993Y7E');
 <section id="payments">
   <div class="container">
     <div class="sec-head">
+      <span class="eyebrow">Category 03</span>
       <h3><span class="num">3.</span> Web3 &amp; Self-Hosted Crypto Payment Gateways</h3>
       <p>These services enable e-commerce platforms and digital stores to accept non-custodial stablecoin payments (USDT / USDC) directly to merchant wallets.</p>
     </div>
@@ -352,6 +431,7 @@ gtag('config', 'G-5BPT993Y7E');
         <img src="assets/bmining-2000x-web.jpg" alt="Com2000 Board, Advisors & Management Team — BMining × 2000x.net" loading="lazy">
       </div>
       <div class="promo-text">
+        <span class="eyebrow">About the publisher</span>
         <h3>Powered by Com2000 · 2000x.net</h3>
         <p>Com2000 Inc. — operator of <b>Com2000.org</b>, <b>Com2000.us</b> and <b>2000x.net</b> — is a pioneering AI &amp; Web4 incubator, accelerator, and integrator incorporated in Nevada, USA (SEC CIK 0001886086).</p>
         <p>aieee.net extends the Com2000 ecosystem's <b>Free Web3 Project Directory Listing &amp; Yellow Pages</b> into the AI tool discovery space.</p>
@@ -361,7 +441,7 @@ gtag('config', 'G-5BPT993Y7E');
           <div class="fact"><b>SEC File No.</b><span>333-260491</span></div>
           <div class="fact"><b>SIC Industry</b><span>7372 (Software)</span></div>
         </div>
-        <p style="margin-top:16px">
+        <p style="margin-top:18px">
           <a href="https://com2000.us/" target="_blank" rel="noopener">com2000.us</a> ·
           <a href="https://2000x.net" target="_blank" rel="noopener">2000x.net</a> ·
           <a href="https://www.sec.gov/edgar/browse/?CIK=1886086" target="_blank" rel="noopener">SEC EDGAR</a>
@@ -374,13 +454,14 @@ gtag('config', 'G-5BPT993Y7E');
 <section id="submit">
   <div class="container" style="text-align:center">
     <div class="sec-head">
-      <h3>Get Listed on ai<span style="color:var(--accent);font-size:0.85em">eee.net</span></h3>
+      <span class="eyebrow">Get listed</span>
+      <h3>Get Listed on ai<span style="color:var(--primary);font-size:0.9em">eee.net</span></h3>
       <p>Submit your AI tool, token router, or Web3 payment project to our directory — sponsored by Com2000.org Web3 Incubator Accelerator + HKBA.club + ASEAN AI Blockchain Alliance AABA.asia · ASEANblock.org</p>
     </div>
     <a class="btn" href="https://Link1.in/com2000" target="_blank" rel="noopener">Submit Free Listing</a>
     <a class="btn ghost" href="https://com2000.us/" target="_blank" rel="noopener">Visit Com2000.us</a>
-    <div style="margin-top:36px">
-      <img src="assets/2000x-logo-round.png" alt="2000x.net — 2000x rocket round logo" style="max-width:180px;width:100%">
+    <div style="margin-top:34px">
+      <img src="assets/2000x-logo-round.png" alt="2000x.net — 2000x rocket round logo" style="max-width:150px;width:100%">
     </div>
   </div>
 </section>
@@ -388,11 +469,12 @@ gtag('config', 'G-5BPT993Y7E');
 <section id="changelog">
   <div class="container">
     <div class="sec-head">
+      <span class="eyebrow">Transparency</span>
       <h3><span class="num">4.</span> Directory Update Log</h3>
       <p>Automated checks and review decisions are recorded here. Low-risk changes go live automatically; high-risk changes wait for approval.</p>
     </div>
     <ul id="changelog-list" class="changelog-list"></ul>
-    <p style="margin-top:18px;font-size:.85rem;color:var(--muted)">Review queue: <a href="admin/">/admin/</a> | Structured data: <a href="data/agents.json">agents.json</a></p>
+    <p style="margin-top:20px;font-size:.82rem;color:var(--muted)">Review queue: <a href="admin/">/admin/</a> | Structured data: <a href="data/agents.json">agents.json</a></p>
   </div>
 </section>
 
@@ -403,10 +485,10 @@ gtag('config', 'G-5BPT993Y7E');
       <img src="assets/2000x-logo3trans.png" alt="2000x.net logo">
     </div>
     <p>
-      <b>ai<span style="color:var(--accent);font-size:0.85em">eee.net</span></b> — AI Tool Yellow Pages &amp; Directory Ranking · A Com2000 / 2000x.net property<br>
+      <b>ai<span style="color:var(--primary);font-size:0.9em">eee.net</span></b> — AI Tool Yellow Pages &amp; Directory Ranking · A Com2000 / 2000x.net property<br>
       Com2000, Inc. · 1575 W Horizon Ridge Pkwy #531401, Henderson, NV 89012, USA · Rep offices: Hong Kong, Malaysia, Vietnam, Thailand, Singapore, Dubai UAE
     </p>
-    <p class="copy" style="margin:0 0 6px;"><a href="https://hkba.club/" target="_blank" rel="noopener" style="color:#6fd08c;">Hong Kong Blockchain Association 香港區塊鏈協會 — HKBA.club</a></p>
+    <p class="copy" style="margin:0 0 6px;"><a href="https://hkba.club/" target="_blank" rel="noopener" style="color:var(--green)">Hong Kong Blockchain Association 香港區塊鏈協會 — HKBA.club</a></p>
     <p class="copy">© 2026 Com2000, Inc. All rights reserved. Listings reference third-party public information; all trademarks belong to their respective owners.</p>
   </div>
 </footer>
