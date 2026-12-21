@@ -2,6 +2,36 @@
   "schema_version": 1,
   "events": [
     {
+      "date": "2026-12-21",
+      "id": "futurepedia",
+      "summary": "Fetch blocked by site (403)",
+      "changes": []
+    },
+    {
+      "date": "2026-12-21",
+      "id": "producthunt",
+      "summary": "Fetch blocked by site (403)",
+      "changes": []
+    },
+    {
+      "date": "2026-12-21",
+      "id": "supertools",
+      "summary": "Fetch failed (1)",
+      "changes": []
+    },
+    {
+      "date": "2026-12-21",
+      "id": "coinbase-commerce",
+      "summary": "HTTP 502 from https://commerce.coinbase.com/",
+      "changes": []
+    },
+    {
+      "date": "2026-12-21",
+      "id": "request-finance",
+      "summary": "Fetch blocked by site (403)",
+      "changes": []
+    },
+    {
       "date": "2026-12-19",
       "id": "init",
       "summary": "Directory migrated to structured data with 14 manually verified listings.",
