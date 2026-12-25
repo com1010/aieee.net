@@ -1,15 +1,21 @@
-# robots.txt - AI search and citation crawlers are welcome
-# Search / citation crawlers feed Google AI Overviews, ChatGPT search, Claude and Perplexity.
+# robots.txt - maximum AI search, citation and agent access
+# Google Search, AI Overviews, ChatGPT search, Claude, Perplexity and AI agents.
 User-agent: Googlebot
 User-agent: OAI-SearchBot
 User-agent: Claude-SearchBot
+User-agent: ClaudeBot
 User-agent: PerplexityBot
 User-agent: Applebot
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: anthropic-ai
 User-agent: Bingbot
 Allow: /
 
 User-agent: *
-Content-Signal: search=yes, ai-train=no, use=reference
+Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=reference
 Allow: /
 
 Disallow: /admin/
