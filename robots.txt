@@ -1,3 +1,17 @@
-User-agent: *
+# robots.txt - AI search and citation crawlers are welcome
+# Search / citation crawlers feed Google AI Overviews, ChatGPT search, Claude and Perplexity.
+User-agent: Googlebot
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Applebot
+User-agent: Bingbot
 Allow: /
+
+User-agent: *
+Content-Signal: search=yes, ai-train=no, use=reference
+Allow: /
+
+Disallow: /admin/
+
 Sitemap: https://aieee.net/sitemap.xml

@@ -1,0 +1,32 @@
+# aieee.net - AI Tool Yellow Pages & Directory Ranking
+
+> Curated, ranked directory of AI tool directories, AI token routers / API aggregators, and Web3 crypto payment gateways. An official Com2000 / 2000x.net publication. Updated by an automated review pipeline with human approval.
+
+## Key pages
+
+- [Home - Ranked AI Directory](https://aieee.net/): Top-ranked AI tool directories, token routers and crypto payment gateways, with status, trust level and last-checked dates.
+- [AI Directories Ranking](https://aieee.net/#directories): There's An AI For That, Futurepedia, FutureTools, Product Hunt, Supertools and other leading AI tool directories.
+- [AI Token Routers](https://aieee.net/#routers): Multi-model API routers and aggregators for AI agents and developers.
+- [Web3 Crypto Payments](https://aieee.net/#payments): Crypto payment gateways for AI agents and global startups.
+- [21 Best AI Tools Directory for 2026 SEO](https://aieee.net/ai-tools-directory-seo/): Full guide to AI tool directories for SEO, backlinks, GEO and product launches, with 21 directory reviews and FAQ.
+- [Submit a Free Listing](https://aieee.net/#submit): Free submission form for AI tools, directories, routers and payment gateways (GitHub issue form).
+- [Changelog](https://aieee.net/#changelog): Ranking and listing update history.
+- [Machine-readable agent data](https://aieee.net/data/agents.json): Structured JSON of all ranked AI agents and directories with rank, category, description, status and last_checked.
+- [Update log](https://aieee.net/data/changelog.json): Structured JSON changelog.
+
+## About our AI agents
+
+Com2000 / 2000x.net builds One Person Company AI automation, AI agents, digital avatars and AI token router services. aieee.net is our public yellow pages for the AI agent ecosystem and the ranked directory where AI tools and services are evaluated.
+
+- [Com2000 AI + Web3 Accelerator](https://2000x.org/): AI agents, digital avatars, AI automation and Web4 incubation (SEC S-1 registered, CIK 1886086).
+- [AI Web3 Incubation article](https://2000x.org/articles/ai-web3-incubation): Details on Com2000 AI agents, digital avatars and AI token router services.
+- [RuDao.org - Beyond The Art of War](https://rudao.org/): Book by Tony Tong on Confucian co-opetition and the AI Fifth Modernization.
+- [TonyTong.cc](https://tonytong.cc/): Author, entrepreneur and investor hub.
+- [HKBA.net](https://hkba.net/): Hong Kong Blockchain Association.
+- [ITUweb.com](https://ituweb.com/): Global business formation, tax and trademark services.
+
+## Machine-readable
+
+- [sitemap.xml](https://aieee.net/sitemap.xml)
+- [robots.txt](https://aieee.net/robots.txt)
+- [agents.json](https://aieee.net/data/agents.json)
